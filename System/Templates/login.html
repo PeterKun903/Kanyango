@@ -1,0 +1,43 @@
+<!-- templates/registration/login.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Login - EduManage{% endblock %}
+
+{% block content %}
+    <div class="auth-form-container">
+        <h2>Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+                <div class="form-group">
+                    {% for error in form.non_field_errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        {% if form.errors and not form.non_field_errors %}
+            <p class="error-message">Please enter a correct username and password.</p>
+        {% endif %}
+        {% if next %}
+            {% if user.is_authenticated %}
+                <p>Your account doesn't have access to this page. To proceed,
+                please login with an account that has access.</p>
+            {% else %}
+                <p>Please login to see this page.</p>
+            {% endif %}
+        {% endif %}
+        <p><a href="{% url 'password_reset' %}">Forgot password?</a></p>
+    </div>
+{% endblock %}

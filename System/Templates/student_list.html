@@ -1,0 +1,27 @@
+<!-- templates/core/student_list.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Students - EduManage{% endblock %}
+
+{% block content %}
+    <h1>Students</h1>
+    <a href="{% url 'student_create' %}" class="btn btn-success" style="margin-bottom: 20px;">Add New Student</a>
+
+    {% if students %}
+        <ul class="card-list">
+            {% for student in students %}
+                <li class="card-item">
+                    <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+                    <p><strong>ID:</strong> {{ student.student_id }}</p>
+                    <p><strong>Grade:</strong> {{ student.grade }}</p>
+                    <a href="{% url 'student_detail' pk=student.pk %}" class="detail-link btn btn-primary btn-sm">Details</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="detail-card">
+            <p>No students found. Click "Add New Student" to get started!</p>
+        </div>
+    {% endif %}
+{% endblock %}

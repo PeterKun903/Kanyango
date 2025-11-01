@@ -1,0 +1,39 @@
+<!-- templates/core/student_detail.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }} - EduManage{% endblock %}
+
+{% block content %}
+    <div class="detail-card">
+        <h2>Student Details</h2>
+        <p><strong>Name:</strong> {{ student.first_name }} {{ student.last_name }}</p>
+        <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+        <p><strong>Date of Birth:</strong> {{ student.date_of_birth|date:"F j, Y" }}</p>
+        <p><strong>Grade:</strong> {{ student.grade }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Phone:</strong> {{ student.phone_number|default:"N/A" }}</p>
+        <p><strong>Created:</strong> {{ student.created_at|date:"F j, Y, P" }}</p>
+        <p><strong>Last Updated:</strong> {{ student.updated_at|date:"F j, Y, P" }}</p>
+
+        <h3>Enrollments</h3>
+        {% if enrollments %}
+            <ul class="related-list">
+                {% for enrollment in enrollments %}
+                    <li class="related-list-item">
+                        <a href="{% url 'enrollment_detail' pk=enrollment.pk %}">{{ enrollment.course.title }}</a>
+                        (Grade: {{ enrollment.grade_achieved|default:"N/A" }})
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>This student is not currently enrolled in any courses.</p>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{% url 'student_update' pk=student.pk %}" class="btn btn-warning">Edit Student</a>
+            <a href="{% url 'student_delete' pk=student.pk %}" class="btn btn-danger">Delete Student</a>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+{% endblock %}

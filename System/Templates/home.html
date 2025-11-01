@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'index.css' %}">
+    </head>
+    <body>
+
+{% block title %}Home - Kanyango's{% endblock %}
+
+{% block content %}
+<div class="detail-card" style="text-align: center;">
+    <h1>Welcome to  School Management System</h1>
+    <p>Your comprehensive solution for school management.</p>
+    <p>Use the navigation bar above to manage Students, Teachers, Courses, and Enrollments.</p>
+    {% if not user.is_authenticated %}
+        <p>Please <a href="{% url 'login' %}" class="btn btn-primary">Login</a> to access full features.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+</body>
+</html>

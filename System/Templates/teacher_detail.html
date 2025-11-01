@@ -1,0 +1,40 @@
+<!-- templates/core/teacher_detail.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}{{ teacher.first_name }} {{ teacher.last_name }} - EduManage{% endblock %}
+
+{% block content %}
+    <div class="detail-card">
+        <h2>Teacher Details</h2>
+        <p><strong>Name:</strong> Prof. {{ teacher.first_name }} {{ teacher.last_name }}</p>
+        <p><strong>Employee ID:</strong> {{ teacher.employee_id }}</p>
+        <p><strong>Email:</strong> {{ teacher.email }}</p>
+        <p><strong>Phone:</strong> {{ teacher.phone_number|default:"N/A" }}</p>
+        <p><strong>Specialty:</strong> {{ teacher.subject_specialty|default:"N/A" }}</p>
+        {% if teacher.user %}
+            <p><strong>Linked User:</strong> {{ teacher.user.username }}</p>
+        {% endif %}
+        <p><strong>Created:</strong> {{ teacher.created_at|date:"F j, Y, P" }}</p>
+        <p><strong>Last Updated:</strong> {{ teacher.updated_at|date:"F j, Y, P" }}</p>
+
+        <h3>Courses Taught</h3>
+        {% if courses %}
+            <ul class="related-list">
+                {% for course in courses %}
+                    <li class="related-list-item">
+                        <a href="{% url 'course_detail' pk=course.pk %}">{{ course.title }} ({{ course.course_code }})</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>This teacher is not currently assigned to any courses.</p>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{% url 'teacher_update' pk=teacher.pk %}" class="btn btn-warning">Edit Teacher</a>
+            <a href="{% url 'teacher_delete' pk=teacher.pk %}" class="btn btn-danger">Delete Teacher</a>
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+{% endblock %}

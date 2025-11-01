@@ -1,0 +1,33 @@
+<!-- templates/core/course_list.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Courses - EduManage{% endblock %}
+
+{% block content %}
+    <h1>Courses</h1>
+    <a href="{% url 'course_create' %}" class="btn btn-success" style="margin-bottom: 20px;">Add New Course</a>
+
+    {% if courses %}
+        <ul class="card-list">
+            {% for course in courses %}
+                <li class="card-item">
+                    <h3>{{ course.title }} ({{ course.course_code }})</h3>
+                    <p><strong>Credits:</strong> {{ course.credits }}</p>
+                    <p><strong>Teacher:</strong>
+                        {% if course.teacher %}
+                            <a href="{% url 'teacher_detail' pk=course.teacher.pk %}">{{ course.teacher.first_name }} {{ course.teacher.last_name }}</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'course_detail' pk=course.pk %}" class="detail-link btn btn-primary btn-sm">Details</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="detail-card">
+            <p>No courses found. Click "Add New Course" to get started!</p>
+        </div>
+    {% endif %}
+{% endblock %}

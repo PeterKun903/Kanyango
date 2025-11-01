@@ -1,0 +1,31 @@
+<!-- templates/core/enrollment_list.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Enrollments - EduManage{% endblock %}
+
+{% block content %}
+    <h1>Enrollments</h1>
+    <a href="{% url 'enrollment_create' %}" class="btn btn-success" style="margin-bottom: 20px;">Add New Enrollment</a>
+
+    {% if enrollments %}
+        <ul class="card-list">
+            {% for enrollment in enrollments %}
+                <li class="card-item">
+                    <h3>
+                        <a href="{% url 'student_detail' pk=enrollment.student.pk %}">{{ enrollment.student.first_name }} {{ enrollment.student.last_name }}</a>
+                        enrolled in
+                        <a href="{% url 'course_detail' pk=enrollment.course.pk %}">{{ enrollment.course.title }}</a>
+                    </h3>
+                    <p><strong>Enrollment Date:</strong> {{ enrollment.enrollment_date|date:"F j, Y" }}</p>
+                    <p><strong>Grade:</strong> {{ enrollment.grade_achieved|default:"Pending" }}</p>
+                    <a href="{% url 'enrollment_detail' pk=enrollment.pk %}" class="detail-link btn btn-primary btn-sm">Details</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="detail-card">
+            <p>No enrollments found. Click "Add New Enrollment" to get started!</p>
+        </div>
+    {% endif %}
+{% endblock %}

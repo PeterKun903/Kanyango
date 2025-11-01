@@ -1,0 +1,27 @@
+<!-- templates/core/teacher_list.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Teachers - EduManage{% endblock %}
+
+{% block content %}
+    <h1>Teachers</h1>
+    <a href="{% url 'teacher_create' %}" class="btn btn-success" style="margin-bottom: 20px;">Add New Teacher</a>
+
+    {% if teachers %}
+        <ul class="card-list">
+            {% for teacher in teachers %}
+                <li class="card-item">
+                    <h3>Prof. {{ teacher.first_name }} {{ teacher.last_name }}</h3>
+                    <p><strong>Employee ID:</strong> {{ teacher.employee_id }}</p>
+                    <p><strong>Specialty:</strong> {{ teacher.subject_specialty|default:"N/A" }}</p>
+                    <a href="{% url 'teacher_detail' pk=teacher.pk %}" class="detail-link btn btn-primary btn-sm">Details</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="detail-card">
+            <p>No teachers found. Click "Add New Teacher" to get started!</p>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+<!-- templates/core/enrollment_detail.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Enrollment Details - EduManage{% endblock %}
+
+{% block content %}
+    <div class="detail-card">
+        <h2>Enrollment Details</h2>
+        <p><strong>Student:</strong> <a href="{% url 'student_detail' pk=enrollment.student.pk %}">{{ enrollment.student.first_name }} {{ enrollment.student.last_name }}</a></p>
+        <p><strong>Course:</strong> <a href="{% url 'course_detail' pk=enrollment.course.pk %}">{{ enrollment.course.title }} ({{ enrollment.course.course_code }})</a></p>
+        <p><strong>Enrollment Date:</strong> {{ enrollment.enrollment_date|date:"F j, Y" }}</p>
+        <p><strong>Grade Achieved:</strong> {{ enrollment.grade_achieved|default:"N/A" }}</p>
+        <p><strong>Created:</strong> {{ enrollment.created_at|date:"F j, Y, P" }}</p>
+        <p><strong>Last Updated:</strong> {{ enrollment.updated_at|date:"F j, Y, P" }}</p>
+
+        <div class="action-buttons">
+            <a href="{% url 'enrollment_update' pk=enrollment.pk %}" class="btn btn-warning">Edit Enrollment</a>
+            <a href="{% url 'enrollment_delete' pk=enrollment.pk %}" class="btn btn-danger">Delete Enrollment</a>
+            <a href="{% url 'enrollment_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+{% endblock %}

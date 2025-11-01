@@ -1,0 +1,143 @@
+/* === Root Variables === */
+:root {
+  --color-primary: #007bff;
+  --color-secondary: #6c757d;
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-light: #f8f9fa;
+  --color-dark: #343a40;
+  --color-white: #ffffff;
+  --color-muted: #6c757d;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --font-base: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* === Base === */
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* === Layout === */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* === Navbar === */
+.navbar {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 1rem 0;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar a {
+  color: var(--color-white);
+  margin-left: 20px;
+  font-weight: 500;
+}
+.navbar a:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* === Buttons === */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+.btn-primary { background-color: var(--color-primary); color: var(--color-white); }
+.btn-secondary { background-color: var(--color-secondary); color: var(--color-white); }
+.btn-success { background-color: var(--color-success); color: var(--color-white); }
+.btn-danger { background-color: var(--color-danger); color: var(--color-white); }
+.btn-warning { background-color: var(--color-warning); color: var(--color-dark); }
+.btn:hover { opacity: 0.9; }
+
+/* === Cards === */
+.card {
+  background-color: var(--color-white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.card h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+/* === Forms === */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: var(--color-muted);
+}
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+input:focus, textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+/* === Flash Messages === */
+.message {
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.message.success { background-color: #d4edda; color: #155724; }
+.message.error { background-color: #f8d7da; color: #721c24; }
+.message.info { background-color: #d1ecf1; color: #0c5460; }
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar a {
+    margin: 10px 0;
+  }
+  .container {
+    padding: 0 10px;
+  }
+}

@@ -1,0 +1,44 @@
+<!-- templates/core/course_detail.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} - EduManage{% endblock %}
+
+{% block content %}
+    <div class="detail-card">
+        <h2>Course Details</h2>
+        <p><strong>Title:</strong> {{ course.title }}</p>
+        <p><strong>Course Code:</strong> {{ course.course_code }}</p>
+        <p><strong>Credits:</strong> {{ course.credits }}</p>
+        <p><strong>Description:</strong> {{ course.description|default:"No description provided." }}</p>
+        <p><strong>Assigned Teacher:</strong>
+            {% if course.teacher %}
+                <a href="{% url 'teacher_detail' pk=course.teacher.pk %}">Prof. {{ course.teacher.first_name }} {{ course.teacher.last_name }}</a>
+            {% else %}
+                N/A
+            {% endif %}
+        </p>
+        <p><strong>Created:</strong> {{ course.created_at|date:"F j, Y, P" }}</p>
+        <p><strong>Last Updated:</strong> {{ course.updated_at|date:"F j, Y, P" }}</p>
+
+        <h3>Enrolled Students</h3>
+        {% if enrollments %}
+            <ul class="related-list">
+                {% for enrollment in enrollments %}
+                    <li class="related-list-item">
+                        <a href="{% url 'student_detail' pk=enrollment.student.pk %}">{{ enrollment.student.first_name }} {{ enrollment.student.last_name }}</a>
+                        (Grade: {{ enrollment.grade_achieved|default:"N/A" }})
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No students are currently enrolled in this course.</p>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{% url 'course_update' pk=course.pk %}" class="btn btn-warning">Edit Course</a>
+            <a href="{% url 'course_delete' pk=course.pk %}" class="btn btn-danger">Delete Course</a>
+            <a href="{% url 'course_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+{% endblock %}

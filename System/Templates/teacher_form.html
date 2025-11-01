@@ -1,0 +1,37 @@
+<!-- templates/core/teacher_form.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if teacher %}Edit Teacher{% else %}Add New Teacher{% endif %} - EduManage
+{% endblock %}
+
+{% block content %}
+    <div class="form-container">
+        <h2>{% if teacher %}Edit Teacher{% else %}Add New Teacher{% endif %}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+                <div class="form-group">
+                    {% for error in form.non_field_errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% if teacher %}{% url 'teacher_detail' pk=teacher.pk %}{% else %}{% url 'teacher_list' %}{% endif %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+{% endblock %}
